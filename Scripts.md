@@ -1,51 +1,51 @@
-Trilium supports creating [[code notes]], i.e. notes which allow you to store some programming code and highlight it. Special case is JavaScript code notes which can also be executed inside Trilium which can in conjunction with [[Script API]] provide extra functionality.
+Trilium поддерживает создание [[code notes]], то есть заметки, которые позволяют вам сохранить некоторый программный код и выделить его. Особый случай JavaScript code notes который также может быть выполнен внутри Trilium, который может в сочетании с [[Script API]] обеспечивая дополнительную функциональность.
 
 ## Scripting
 
-To go further I must explain basic architecture of Trilium - in its essence it is a classic web application - it has these two main components:
+Чтобы пойти дальше, я должен объяснить базовую архитектуру Trilium - по сути, это классическое веб-приложение - в нем есть два основных компонента:
 
-* frontend running in the browser (using HTML, CSS, JavaScript) - this is mainly used to interact with the user, display notes etc.
-* backend running JavaScript code in node.js runtime - this is responsible for e.g. storing notes, encrypting them etc.
+* frontend работает в браузере (используя HTML, CSS, JavaScript) - он используется в основном для взаимодействия с пользователем, отображения notes и т.п.
+* backend запускает JavaScript код в node.js runtime - он ответствен за, например, хранение notes, криптографию и т.п..
 
-So we have frontend and backend, each with their own set of responsibilities, but their common feature is that they both run JavaScript code. Add to this the fact, that we're able to create JavaScript [[code notes]] and we're onto something.
+Итак у нас есть frontend и backend, каждый со своим набором обязанностей, но их общая особенность в том, что они оба запускают JavaScript код. Добавьте к этому тот факт, что мы можем создать JavaScript [[code notes]] и связать его с чем-то.
 
-## Button use case
+## Вариант использования кнопки
 
-Let's take a look at our demo script (shipped with default Trilium [[document]]) - Task manager. One of the things this script does is adding a button to the Trilium interface which will allow user to easily add new Task (TODO item). 
+Давайте посмотрим на наш демонстрационный скрипт (поставляется с Trilium [[document]]) - Task manager. Одна из функций этого скрипта - добавить кнопку в интерфейс Trilium, которая позволит пользователю легко добавлять новые Task (TODO элемент). 
 
 [[images/button-script.png]]
 
-First take a look at the red circle all the way on the top - this what we want to achieve - new button in UI which will create new note representing a task/todo item.
+Сначала взгляните на красный круг сверху - это то, чего мы хотим достичь - новая кнопка в пользовательском интерфейсе, которая создаст новую заметку, представляющую task/todo элемент.
 
-Red point below the first one marks the note type we have create for this script - it's "JavaScript frontend". It's frontend because adding button to UI is clearly frontend responsibility.
+Красная точка ниже первой обозначает тип заметки, который мы создали для этого скрипта - it's "JavaScript frontend". Это фронтэнд, потому что добавление кнопки в пользовательский интерфейс - это ответственность фронтэнд.
 
-In the note content you can see the code which calls one of the API methods, this one is specifically meant to add new buttons. Code needs to set few button properties:
+В содержании заметки вы можете увидеть код, который вызывает один из методов API, этот специально предназначен для добавления новых кнопок. Код должен установить несколько свойств кнопки:
 
 * button title
-* icon which should appear on the button
-* optional shortcut under which you can trigger the button
-* most importantly "action" - what must happen when button is clicked
+* icon которая должна появиться на кнопке
+* дополнительный хоткей, по которому вы можете вызвать кнопку
+* самое главное "action" - что должно произойти при нажатии кнопки
 
-### Action handler
+### Action обработчик
 
-Saving the note to the database is backend's responsibility so we immediately pass control to the backend and ask it to create a note. Once this is done, we show the newly created note so that the user can set the task title and maybe some attributes.
+Сохранение заметки в базе данных является обязанностью бэкэнда, поэтому мы немедленно передаем управление бэкэнду и просим его создать заметку. Как только это будет сделано, мы покажем вновь созданную заметку, чтобы пользователь мог установить заголовок задачи и, возможно, некоторые атрибуты.
 
-### Script execution
+### Выполнение скрипта
 
-So we have a script which will add the button to the toolbar. But how can we execute it? One possibility is to click on "play" icon (marked by red circle). The problem with this is that this UI change is time bound by Trilium runtime so when we restart Trilium, button won't be there.
+Итак, у нас есть скрипт, который добавит кнопку на панель инструментов. Но как мы можем выполнить это? Одна возможность - нажать на "play" icon (отмечен красным кружком). Проблема в том, что это изменение пользовательского интерфейса связано с временем выполнения Trilium, поэтому, когда мы перезапускаем Trilium, кнопки там не будет.
 
-We need to execute it every time Trilium starts up, but we probably don't want to have to manually click on play button on every start up.
+Мы должны выполнять его каждый раз при запуске Trilium, но, вероятно, нам не нужно вручную нажимать кнопку воспроизведения при каждом запуске.
 
-The solution is marked by red circle at the bottom - this note has [[label|Attributes]] @run=frontendStartup - this is one of the "system" labels which Trilium understands. As you might guess, this will cause all such labeled script notes to be executed once Trilium frontend starts up.
+Решение отмечено красным кружком внизу - эта заметка имеет [[label|Attributes]] @run=frontendStartup - это один из "system" labels который Trilium понимает. Как вы можете догадаться, это приведет к тому, что все такие помеченные заметки скрипта будут выполнены после запуска фронтэнда Trilium.
 
-### More showcases
+### Больше примеров
 
-You can see more scripting with explanation in [[Advanced showcases]]
+Вы можете увидеть больше сценариев с объяснением в [[Advanced showcases]]
 
-## Events
+## События
 
-See [[Events]].
+См. [[Events]].
 
 ## Script API
 
-See [[Script API]].
+См. [[Script API]].
