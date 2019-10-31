@@ -1,5 +1,5 @@
 * [[Тур со скриншотами]]
-* Basic concepts
+* Базовые концепции
   * [[Document]]
   * [[Note]]
   * [[Tree concepts]]

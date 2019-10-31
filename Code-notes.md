@@ -1,14 +1,14 @@
-Trilium supports creating "code" notes, i.e. notes which contain some sort of formal code - be it programming language (C++, JavaScript), structured data (JSON, XML) or other types of codes (CSS etc.).
+Trilium поддерживает создание заметок типа "code", т.e. заметки, которые содержат какой-то формальный код - будь то язык программирования (C ++, JavaScript), структурированные данные (JSON, XML) или другие типы кодов (CSS и т. д.).
 
-This can be useful for few things:
+Это может быть полезно для нескольких вещей:
 
-* computer programmers can store code snippets as notes with syntax highlighting
-* JavaScript code notes can be executed inside Trilium for some extra functionality
-  * we call such JavaScript code notes "scripts" - see [[Scripts]]
-* JSON, XML etc. can be used as storage for structured data (typically used in conjunction with scripting)
+* программисты могут хранить фрагменты кода в виде заметок с подсветкой синтаксиса
+* JavaScript code заметки можгут быть выполнены внутри Trilium для дополнительной функциональности
+  * мы называем такие JavaScript code notes "scripts" - см. [[Scripts]]
+* JSON, XML и т.п. может использоваться как хранилище для структурированных данных (обычно используется в сочетании со скриптами)
 
 [[images/code-note.png]]
 
-## Extra languages
+## Дополнительные языки
 
-Trilium supports syntax highlighting for many languages, but by default displays only some of them (to reduce number of items). You can add extra languages in Options -> Code notes (available since Trilium 0.35).
+Trilium поддерживает подсветку синтаксиса для многих языков, но по умолчанию отображает только некоторые из них (чтобы уменьшить количество элементов). Вы можете добавить дополнительные языки в Options -> Code notes (доступно с Trilium 0.35).
