@@ -1,3 +1,3 @@
-Basic overview of the Trilium project is available at project homepage - https://github.com/zadam/trilium
+Базовый обзор проекта Trilium доступен на домашней странице проекта. - https://github.com/zadam/trilium
 
-This wiki contains additional and more in depth information on some topics. See the sidebar for listing of all available pages.
+Эта вики содержит дополнительную и более подробную информацию по некоторым темам. Смотрите на боковой панели список всех доступных страниц.

@@ -1,4 +1,4 @@
-* [[Screenshot tour]]
+* [[Тур со скриншотами]]
 * Basic concepts
   * [[Document]]
   * [[Note]]
