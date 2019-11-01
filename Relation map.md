@@ -1,42 +1,42 @@
-Relation map is a type of [[note|Tree concepts#note]] which visualizes notes and their [[relations|Attributes]]. See an example:
+Relation map это тип [[note|Tree concepts#note]] который визуализирует заметки и их [[relations|Attributes]]. См пример:
 
-## Development process demo
+## Процесс разработки демо
 
-This is a basic example how you can create simple diagram using relation maps:
+Это основной пример того, как вы можете создать простую диаграмму, используя карты отношений:
 
 [[images/relation-map-dev-process.png]]
 
-And this is how you can create it:
+И вот как вы можете это создать:
 
 [[gifs/relation-map-dev-process-demo.gif]]
 
-We start completely from scratch by first creating new note called "Development process" and changing its type to "Relation map". After that we create new notes one by one and place them by clicking into the map. We also drag [[relations|Attributes]] between notes and name them. That's all!
+Мы начинаем с нуля, сначала создав новую заметку под названием "Development process" и изменив его тип на "Relation map". После этого мы создаем новые заметки одну за другой и размещаем их, нажимая на карту. Мы также перетаскиваем [[relations|Attributes]] между notes и называем их. Это все!
 
-Items on the map - "Specification", "Development", "Testing" and "Demo" are actually notes which have been created under "Development process" note - you can click on them and write some content. Connections between notes are called "[[relations|Attributes]]".
+Элементы в карте - "Specification", "Development", "Testing" и "Demo" на самом деле заметки, которые были созданы под "Development process" note - Вы можете нажать на них и написать контент. Связи между заметками называются "[[relations|Attributes]]".
 
-## Family demo
+## демо семья
 
-This is more complicated demo using some advanced concepts. Resulting diagram is here:
+Это более сложная демонстрация с использованием некоторых передовых концепций. Результирующая схема здесь:
 
 [[images/relation-map-family.png]]
 
-This is how you get to it:
+Вот как ты к этому добираешься:
 
 [[gifs/relation-map-family-demo.gif]]
 
-There are several steps here:
+Здесь есть несколько шагов:
 
-* we start with empty relation map and two existing notes representing Prince Philip and Queen Elizabeth II. These two notes already have "isPartnerOf" [[relations|attributes]] defined.
-  * There are actually two "inverse" relations (one from Philip to Elizabeth and one from Elizabeth to Philip) 
-* we drag both notes to relation map and place to suitable position. Notice how the existing "isPartnerOf" relations are displayed.
-* now we create new note - we name it "Prince Charles" and place it on the relation map by clicking on the desired position. The note is by default created under the relation map note (visible in the note tree on the left).
-* we create two new relations "isChildOf" targeting both Philip and Elizabeth
-  * now there's something unexpected - we can also see the relation to display another "hasChild" relation. This is because there's a [[relation definition|Promoted attributes]] which puts "isChildOf" as an "[[inverse|Promoted attributes#Inverse relation]]" relation of "hasChildOf" (and vice versa) and thus it is created automatically.
-* we create another note for Princess Diana and create "isPartnerOf" relation from Charles. Again notice how the relation has arrows both ways - this is because "isPartnerOf" definition specifies its inverse relation as again "isPartnerOf" so the opposite relation is created automatically.
-* as the last step we pan & zoom the map to fit better to window dimensions.
+* мы начнем с пустой карты отношений и двух существующих заметок, представляющих принца Филиппа и королеву Елизавету II. Эти две заметки уже есть "isPartnerOf" [[relations|attributes]] defined.
+  * На самом деле есть два «обратных» отношения (один от Филиппа к Елизавете и один от Елизаветы к Филиппу) 
+* мы перетаскиваем обе заметки на карту отношений и помещаем в подходящую позицию. Обратите внимание, как существующие "isPartnerOf" отношения отображаются.
+* теперь мы создаем новый note - мы называем его "Prince Charles" и помещаем его на карту отношений, нажав на нужную позицию. Note по умолчанию создается под note карты отношений (виден в дереве заметок слева).
+* мы создаем два новых отношения "isChildOf" ориентированных и на Philip и на Elizabeth
+  * теперь есть что-то неожиданное - мы также можем увидеть отношение для отображения другого отношения "hasChild". Это потому что есть [[relation definition|Promoted attributes]] который ставит "isChildOf" как "[[inverse|Promoted attributes#Inverse relation]]" отношение от "hasChildOf" (и наоборот) и, таким образом, он создается автоматически.
+* мы создаем еще одну заметку для принцессы Дианы и создаем "isPartnerOf" отношение от Чарльз. Снова обратите внимание, как у отношения есть стрелки в обе стороны - это потому, что "isPartnerOf" определение указывает его обратное отношение, как снова "isPartnerOf" поэтому противоположное отношение создается автоматически.
+* В качестве последнего шага мы перемещаем и масштабируем карту, чтобы лучше соответствовать размерам окна..
 
-Relation definitions mentioned above come from "Person template" note which is assigned to any child of "My Family Tree" relation note. You can play with the whole thing in the [[demo document|Document#Demo document]].
+Упомянутые выше определения отношений взяты из заметки «Шаблон личности», которая присваивается любому потомку заметки о взаимоотношениях «Моё Семейное древо». Вы можете играть со всем этим в [[demo document|Document#Demo document]].
 
-## See also
+## Смотри также
 
-* [[Link map]] is a similar concept to relation maps 
+* [[Link map]] похожая концепция для карт отношений 

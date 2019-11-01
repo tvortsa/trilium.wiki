@@ -1,8 +1,8 @@
-For [[Scripts]] to do anything useful, Trilium publishes "Script API". Actually there are two such APIs:
+Для [[Scripts]] сделать что-нибудь полезное, Trilium издает "Script API". На самом деле есть два таких APIs:
 
 * [Frontend API](https://zadam.github.io/trilium/frontend_api/FrontendScriptApi.html)
 * [Backend API](https://zadam.github.io/trilium/backend_api/BackendScriptApi.html)
 
-## Backwards compatibility
+## Обратная совместимость
 
-Note that Script API is now highly experimental and subject to change in the future.
+Обратите внимание, что Script API в настоящее время очень экспериментальный и может быть изменен в будущем.
