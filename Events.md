@@ -1,23 +1,23 @@
-In general we may say that [[script|scripts]] note execution is triggered by events.
+В целом можно сказать, что выполнение заметок типа [[script|scripts]] note вызывается - событиями (events).
 
-## Global events
+## Глобальные события
 
-Global events are attached to the script note via label. Simply create e.g. "run" label with some of these values and script note will be executed once the event occurs.
+Global events присоединяются к script note с помощью меток (label). Просто создайте, например, метку "run" с некоторыми из этих значений и script note будет выполнен, как только событие произойдет.
 
 * `run`
-  * `frontendStartup` - executes on frontend upon startup
-  * `backendStartup` - executes on backend upon startup
-  * `hourly` - executes once an hour on backend 
-  * `daily` - executes once a day on backend
+  * `frontendStartup` - выполняется при запуске frontend
+  * `backendStartup` - выполняется при запуске backend
+  * `hourly` - выполняется один раз в час на бэкэнде 
+  * `daily` - выполняется один раз в день на бэкэнде
 
-## Entity events
+## События сущности
 
-Other events are bound to some entity, these are defined as [[relations|Attributes]] - meaning that script is triggered only if note has this script attached to it through relations (or it can inherit it).
+Другие события связаны с какой-либо сущностью, они определены как [[relations|Attributes]] - это означает, что скрипт запускается только в том случае, если к заметке этот скрипт прикреплен через отношения (или он может унаследовать его).
 
-* `runOnNoteView` - executes when note is displayed on frontend
-* `runOnNoteCreation` - executes when note is created on backend
-* `runOnNoteTitleChange` - executes when note title is changed (includes note creation as well)
-* `runOnNoteChange`  - executes when note is changed (includes note creation as well)
-* `runOnChildNoteCreation`  - executes when new note is created under *this* note
-* `runOnAttributeCreation` - executes when new attribute is created under *this* note
-* `runOnAttributeChange` - executes when attribute is changed under *this* note
+* `runOnNoteView` - выполняется, когда note отображается на frontend
+* `runOnNoteCreation` - выполняется, когда note создается на бэкэнде
+* `runOnNoteTitleChange` - выполняется, когда заголовок note изменен (в том числе и при создании note)
+* `runOnNoteChange`  - выполняется, когда note изменен (в том числе и при создании note)
+* `runOnChildNoteCreation`  - выполняется, когда новый note создан в *этом* (*this*) note
+* `runOnAttributeCreation` - выполняется, когда новый attribute создан в *этом* (*this*) note
+* `runOnAttributeChange` - выполняется, когда attribute изменен *этом* (*this*) note
