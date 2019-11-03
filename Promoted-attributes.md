@@ -1,31 +1,31 @@
-Promoted attributes are [[attributes|Attributes]] which are considered important and thus are "promoted" onto main note UI. See example below:
+Продвигаемые атрибуты это [[attributes|Attributes]] которые считаются важными и, следовательно, "promoted" в главный note UI. См пример ниже:
 
 [[images/promoted-attributes.png]]
 
-You can see the note having kind of form with several fields. Each of these is just regular attribute, the only difference is that they appear on the note itself.
+Вы можете увидеть заметку, имеющую вид формы с несколькими полями. Каждый из них является просто обычным атрибутом, с той лишь разницей, что они появляются на самой заметке..
 
-Attributes can be pretty useful since they allow for querying and script automation etc. but they are also inconveniently hidden in the note attributes dialog. This allows you to select few of the important ones and push them to the front of the user.
+Атрибуты могут быть довольно полезными, поскольку они позволяют выполнять запросы, автоматизировать сценарии и т. Д., Но они также неудобно скрываются в диалоговом окне атрибутов заметки. Это позволяет вам выбрать несколько важных и подтолкнуть их впереди пользователя.
 
-Now, how do we make attribute to appear on the UI?
+Теперь, как мы делаем атрибут для отображения на UI?
 
-## Attribute definition
+## Определение атрибута
 
-Attribute is always name-value pair where both name and value are strings.
+Attribute это всегда пара имя-значение где и имя, и значение являются строками.
 
-*Attribute definition* specifies how should this value be interpreted - is it just string, or is it a date? Should we allow multiple values or note? And importantly, should we *promote* the attribute or not?
+*Attribute definition* указывает, как следует интерпретировать это значение - это просто строка или дата? Должны ли мы разрешить несколько значений или примечание? И что важно, должны ли мы *promote* атрибут или нет?
 
 [[images/attribute-definitions.png]]
 
-In the above picture you can see two labels - tag and todoDate with some values. But below them you can notice again tag and todoDate attributes, but now of type "Label definition". These "definition" attributes define how the "value" attributes should behave.
+На изображении выше вы можете увидеть две метки - tag и todoDate с некоторыми значениями. Но под ними вы можете снова заметить tag и todoDate атрибуты, но сейчас типа "Label definition". Это "definition" attributes определяет, как "value" attributes должен вести себя.
 
-So there's one attribute for value and one for attribute. But notice how definition attribute is [[Inheritable|Attribute inheritance]], meaning that it's also applied to all descendant note. So in a way, this definition is used for the whole subtree while "value" attributes are applied only for this note.
+Так что есть один атрибут для значения и один для атрибута. Но обратите внимание, как определение атрибута [[Inheritable|Attribute inheritance]], Это означает, что он также применяется ко всем заметкам потомка. Таким образом, это определение используется для всего поддерева, в то время как атрибуты «значение» применяются только для этой заметки..
 
-### Inverse relation
+### Обратное отношение
 
-Some relations always occur in pairs - my favorite example is on the family. If you have a note representing husband and note representing wife, then there might be a relation between those two of `isPartnerOf`. This is bidirectional relationship - meaning that if a relation is pointing from husband to wife then there should be always another relation pointing from wife to husband.
+Некоторые отношения всегда происходят в парах - мой любимый пример - семья. Если у вас есть заметка, представляющая мужа, и заметка, представляющая жену, то между этими двумя `isPartnerOf`. Это двусторонние отношения - это означает, что если отношение указывает от мужа на жену, то всегда должно быть другое отношение, указывающее от жены к мужу.
 
-Another example is with parent - child relationship. Again these always occur in pairs, but in this case it's not exact same relation - the one going from parent to child might be called `isParentOf` and the other one going from child to parent might be called `isChildOf`.
+Другой пример - отношения родителя и ребенка. Опять же, они всегда происходят в парах, но в этом случае это не совсем то же самое отношение - то, что происходит от родителя к ребенку, может быть названо `isParentOf` а другой, идущий от ребенка к родителю, может называться `isChildOf`.
 
-Relation definition allows you to specify such "inverse relation" - for the relation you just define you specify which is the inverse relation. Note that in the second example we should have two relation definitions - one for `isParentOf` which defines `isChildOf` as inverse relation and then second relation definition for `isChildOf` which defines `isParentOf` as inverse relation.
+Relation definition позволяет указать такой "inverse relation" - для отношения, которое вы только что определили, вы указываете, что является обратным отношением. Обратите внимание, что во втором примере у нас должно быть два определения отношений - один для `isParentOf` который определяет `isChildOf` как обратное отношение, а затем определение второго отношения для `isChildOf` который определяет `isParentOf` как обратное отношение.
 
-What this does internally is that whenever we save a relation which has defined inverse relation, we check that this inverse relation exists on the relation target note. Similarly when we delete relation, we also delete inverse relation on the target note.
+Что это делает внутренне, так это то, что всякий раз, когда мы сохраняем отношение, которое определило обратное отношение, мы проверяем, существует ли это обратное отношение в целевой заметке отношения. Точно так же, когда мы удаляем отношение, мы также удаляем обратное отношение в целевой заметке.
