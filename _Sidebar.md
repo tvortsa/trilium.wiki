@@ -39,7 +39,7 @@
     * [[Script API]]
     * [[Custom request handler]]
     * [[Events]]
-  * [[Advanced showcases]]
+  * [[Продвинутые примеры]]
     * [[Day notes]]
     * [[Weight Tracker]]
     * [[Task Manager]]
