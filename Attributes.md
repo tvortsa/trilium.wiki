@@ -1,62 +1,62 @@
-Note attributes are key-value records owned by (assigned to) given note.
+Атрибуты заметки это key-value записи принадлежащие (назначенные) данной заметке.
 
-There are four types of attributes:
+Есть четыре типа атрибутов:
 
-* Labels - simple key-value text record
-* Relation - specifies named relation (link) to another note
-* Label and relation definition - these are described in [[Promoted attributes]] page
+* Labels - простая текстовая запись ключ-значение
+* Relation - указывает именованное отношение (ссылку) к другой заметке
+* Label и relation definition - они описаны на странице [[Promoted attributes]]
 
-Sometimes we're talking about labels and relations - keep in mind that both of them are types of attributes and are very similar.
+Иногда мы говорим о ярлыках и отношениях - имейте в виду, что оба они являются типами атрибутов и очень похожи.
 
 [[images/attributes.png]]
 
 ## Labels
-Labels are used for several things:
+Labels используются для нескольких вещей:
 
-* user can use them as labels with optional value - e.g. when catalogizing books, you might add labels like @year=1999, @genre=sci-fi, @author=Neal Stephenson
-* attributes can be used to configure some advanced features / settings - see below
-* plugins / scripts can use these to mark notes with some special values / metadata (e.g. [[Weight Tracker]] will have "weight" attribute on [[day notes]] based on whose it can create chart).
+* пользователь может использовать их как метки с дополнительным значением - например при каталогизации книг вы можете добавить такие ярлыки, как @year=1999, @genre=sci-fi, @author=Neal Stephenson
+* атрибуты могут быть использованы для настройки некоторых дополнительных функций / настроек - Смотри ниже
+* plugins / scripts можно использовать их, чтобы пометить заметки с некоторыми специальными values / metadata (например [[Weight Tracker]] буду иметь атрибут "weight" в [[day notes]] на основе которого он может создать диаграмму).
 
-Labels can be used for [[searching|Search]].
+Labels может быть использован для [[searching|Search]].
 
-### Standard labels
+### Стандартные метки
 
-Following labels are used for advanced configuration:
+Следующие метки используются для расширенной конфигурации:
 
-* `disableVersioning` - disables auto-versioning. Useful for e.g. large, but unimportant notes - e.g. large JS libraries used for scripting
-* `calendarRoot` - marks note which should be used as root for [[day notes]]. Only one should be marked as such.
-* `archived` - notes with this label won't be visible in autocomplete-based search (jump to, add link). Applies also to all its sub-notes.
-* `excludeFromExport` - notes (with their sub-tree) won't be included in any note export
-* `run` - defines on which events script should run. Possible values are:
-   * `frontendStartup` - when Trilium frontend starts up (or is refreshed).
-   * `backendStartup` - when Trilium backend starts up
-   * `hourly` - run once an hour
-   * `daily` - run once a day
-* `disableInclusion` - scripts with this label won't be included into parent script execution.
-* `sorted` - keeps  child notes sorted by title alphabetically
+* `disableVersioning` - отключает автоматическое управление версиями Полезно, например, для больших, но неважных заметок - например, большие библиотеки JS, используемые для скриптов
+* `calendarRoot` - отмечает заметку, которую следует использовать как root для [[day notes]]. Только один должен быть помечен как таковой.
+* `archived` - заметки с этим ярлыком не будут видны при поиске по автозаполнению (перейти к, добавить ссылку). Относится также ко всем его под-заметкам.
+* `excludeFromExport` - notes (с их поддеревом) не будет включен ни в один экспорт заметок
+* `run` - определяет, по какому сценарию событий должен выполняться Возможные значения:
+   * `frontendStartup` - когда Trilium frontend стартует (или рефрешится).
+   * `backendStartup` - когда Trilium backend стартует
+   * `hourly` - раз в час
+   * `daily` - раз в день
+* `disableInclusion` - сценарии с этой меткой не будут включены в выполнение родительского сценария.
+* `sorted` - сохраняет дочерние заметки в алфавитном порядке по названию
 * `hidePromotedAttributes`
 * `hideChildrenOverview`
-* `readOnly` - editor is in read only mode. Works only for text notes. See some use cases [here](https://github.com/zadam/trilium/issues/371).
-* `cssClass` - value of this label is then added as CSS class to the node representing given note in the tree. This can be useful for advanced [[theming|themes]].
+* `readOnly` - редактор находится в режиме только для чтения. Работает только для текстовых заметок. Смотрите некоторые варианты использования [здесь](https://github.com/zadam/trilium/issues/371).
+* `cssClass` - значение этой метки затем добавляется как класс CSS к узлу, представляющему данную заметку в дереве. Это может быть полезно для продвинутых [[theming|themes]].
 
-## Relations
-Relation is a kind of link between two notes.
+## связи
+Relation это своего рода связь между двумя заметками.
 
-This could be used when you e.g. keep a people database, you can use relations to keep formal links between people - e.g. note "Mike" will have relation "is husband of" note "Kate".
+Это может быть использовано, когда вы, например, ведите базу данных людей, вы можете использовать отношения, чтобы поддерживать формальные связи между людьми - например, заметка "Майк" будет иметь отношение "является мужем" заметки "Кейт".
 
-More importantly relations are used for some more advanced things - like attaching scripts to events happening on certain note.
+Что более важно отношения используются для некоторых более продвинутых вещей - как прикрепление скриптов к событиям, происходящим на определенной заметке.
 
 ### Standard relations
 
-* `runOnNoteView` - attached script will be run whenever the note has been loaded
-* `runOnNoteTitleChange` - attached script will be run whenever the note title has been changed
-* `runOnAttributeChange` - attached script will be run whenever the note's attribute has been changed
-* `template` - attached note's attributes will be inherited even without parent-child relationship
+* `runOnNoteView` - прикрепленный скрипт будет запускаться при загрузке заметки
+* `runOnNoteTitleChange` - прикрепленный скрипт будет запускаться всякий раз, когда заголовок заметки был изменен
+* `runOnAttributeChange` - прикрепленный скрипт будет запускаться всякий раз, когда атрибут заметки был изменен
+* `template` - атрибуты прикрепленной заметки будут наследоваться даже без родительско-дочерних отношений
 
-## Multiplicity
+## множественность
 
-Attributes allow multiplicity - there can be multiple attributes with the same name. We're then calling such attributes "multivalue".
+Атрибуты допускают множественность - может быть несколько атрибутов с одинаковыми именами. Затем мы называем такие атрибуты "multivalue".
 
-## Attribute inheritance
+## Наследование атрибутов
 
-See [[Attribute inheritance]].
+См [[Attribute inheritance]].

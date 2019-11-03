@@ -1,9 +1,9 @@
 Data directory contains:
 
 * `document.db` - [[document]]
-* `config.ini` - instance level settings like port on which the Trilium application runs
+* `config.ini` - настройки уровня экземпляра, такие как порт, на котором выполняется приложение Trilium
 * `backup` - contains automatically [[backup]] of documents
-* `log` - contains application log files
+* `log` - содержит файлы журнала приложения
 
 ## Location
 Data directory is normally named `trilium-data` and it is stored in:

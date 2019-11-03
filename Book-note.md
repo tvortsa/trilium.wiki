@@ -1,13 +1,13 @@
-Book [[note]] is a type of note which displays all its children's content in a linear fashion so you can read note sub tree like a book. This can be useful for reading many smaller notes. Seeing an example might explain this concept better:
+Book [[note]] это тип заметки, который отображает весь детский контент в линейной форме, поэтому вы можете читать вложенное дерево заметок как книгу. Это может быть полезно для чтения множества небольших заметок. Увидев пример, можно лучше объяснить эту концепцию:
 
 [[images/book-note.png]]
 
-Notice in the tree on the left pane how "node.js" note has some children and these are then displayed on the right pane.
+Обратите внимание на дерево на левой панели, как "node.js" note имеет детей, и они отображаются на правой панели.
 
-This note type can be zoomed out like this:
+Этот тип заметки можно уменьшить, так:
 
 [[images/book-note-pictures.png]]
 
-To zoom-in and zoom-out you can use buttons or you can set [[label|attributes]] `bookZoomLevel` to value between 1 and 6 - which signifies number of columns (1 means each note takes full width of the right pane).
+Для увеличения и уменьшения масштаба вы можете использовать кнопки или вы можете установить [[label|attributes]] `bookZoomLevel` значение от 1 до 6 - что означает количество столбцов (1 означает, что каждая заметка занимает всю ширину правой панели).
 
-Note that book note is available since Trilium 0.36
+Обратите внимание, что книга доступна с Trilium 0.36

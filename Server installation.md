@@ -1,4 +1,4 @@
-This pages describes installing Trilium on your own server. You might want to do this in case you want to setup [[sync|Synchronization]] or you want to use it as online version of Trilium accessible from anywhere.
+На этой странице описана установка Trilium на ваш собственный сервер. Вы можете сделать это в случае, если вы хотите настроить [[sync|Synchronization]] или вы хотите использовать его как онлайн-версию Trilium, доступную из любого места.
 
 There are three options how to do this, each one with some advantage:
 
