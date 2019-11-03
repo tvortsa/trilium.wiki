@@ -1,20 +1,21 @@
-This is essentially Trilium sources + node modules + node.js runtime packaged into one 7z file.
+Это по сути Trilium sources + node modules + node.js runtime packaged в одном 7z файле.
 
-## Steps
+## Шаги
 
-* ssh into your server
-* use `wget` (or `curl` or whatever) to download latest [
-trilium-linux-x64-server-[VERSION].7z](https://github.com/zadam/trilium/releases/latest) (notice -server suffix) on your server
-* unpack the archive, e.g. using `p7zip -d trilium-linux-x64-server-[VERSION].7z`
+* ssh на ваш сервер
+* используйте `wget` (или `curl` или что угодно) чтобы скачать скачать последние [
+trilium-linux-x64-server-[VERSION].7z](https://github.com/zadam/trilium/releases/latest) (notice -server suffix) на ваш сервере
+* распаковать архив, например с помощью `p7zip -d trilium-linux-x64-server-[VERSION].7z`
 * `cd trilium-linux-x64-server`
 * `./trilium.sh`
-* you can open the browser and open http://[your-server-hostname]:8080 and you should see Trilium initialization page
+* Вы можете открыть браузер и открыть http://[your-server-hostname]:8080 и вы должны увидеть Trilium initialization page
 
-The problem with above steps is that once you close the SSH connection, trilium process is terminated. To avoid that, kill it (with e.g. `CTRL-C`) and run again like this: `nohup ./trilium &`
+Проблема с вышеуказанными шагами заключается в том, что после закрытия SSH соединения, процесс trilium прекращается.
+Чтобы избежать этого, убей его (с `CTRL-C`) и запусти снова вот так: `nohup ./trilium &`
 
-## Common issues
+## Общие проблемы
 
-### Outdated glibc
+### устаревший glibc
 
 ```
 Error: /usr/lib64/libstdc++.so.6: version `GLIBCXX_3.4.21' not found (required by /var/www/virtual/.../node_modules/@mlink/scrypt/build/Release/scrypt.node)
@@ -27,4 +28,4 @@ If you get an error like this, you need to either upgrade your glibc (typically 
 
 ## TLS
 
-Don't forget to [[configure TLS|TLS configuration]], which is required for secure usage!
+Не забудь [[configure TLS|TLS configuration]], что требуется для безопасного использования!

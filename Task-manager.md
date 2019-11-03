@@ -1,23 +1,23 @@
-Task Manager is a [[promoted attributes]] and [[scripts]] showcase present in the [[demo document|Document#demo-document]].
+Task Manager это [[promoted attributes]] и [[scripts]] демо из в [[demo document|Document#demo-document]].
 
 ## Demo
 [[images/task-manager.png]]
 
-Task Manager manages outstanding (TODO) tasks and finished tasks (non-empty doneDate attribute). Outstanding tasks are further categorized by location and arbitrary tags - whenever you change tag attribute in the task note, this task is then automatically moved to appropriate location.
+Task Manager управляет запланированными (TODO) задачами и законченными задачами (не пустой атрибут doneDate). Запланированные задачи далее классифицируются по местоположению и произвольным тегам - всякий раз, когда вы меняете атрибут тега в примечании к задаче, эта задача затем автоматически перемещается в соответствующее место.
 
-Task Manager also integrates with [[day notes]] - notes are [[cloned|cloning notes]] into day note to both todoDate note and doneDate note (with [[prefix|Tree concepts#prefix]] of either "TODO" or "DONE").
+Task Manager также интегрируется с [[day notes]] - заметки которые [[cloned|cloning notes]] в day note как для todoDate note так и для doneDate note (с [[prefix|Tree concepts#prefix]] либо "TODO" либо "DONE").
 
-## Implementation
+## Реализация
 
-New tasks are created in the TODO note which has "child:template" [[relation|attributes]] (see [[attribute inheritance]]) pointing to the task template.
+New tasks создаются в заметке TODO у которого есть "child:template" [[relation|attributes]] (см [[attribute inheritance]]) указывая на шаблон задачи.
 
-### Attributes
+### Атрибуты
 
-Task template defines several [[promoted attributes]] - todoDate, doneData, tags, location. Importantly it also defines `runOnAttributeChange` relation - [[event|events]] handler which is run on attribute change. This [[script|scripts]] handles when e.g. we fill out the doneDate attribute - meaning the task is done and should be moved to "Done" note and removed from TODO, locations and tags.
+Task template определяет несколько [[promoted attributes]] - todoDate, doneData, tags, location. Главное, он также определяет `runOnAttributeChange` связь - [[event|events]] обработчик, который запускается при изменении атрибута. Этот [[script|scripts]] обрабатывает, например, когда мы заполняем атрибут doneDate - это означает, что задача выполнена и должна быть перемещена в заметку «Готово» и удалена из TODO, местоположений и тегов.
 
-### New task button
+### кнопка New task
 
-There's also "button" note which contains simple script which adds a button to create new note (task) in the TODO note.
+Есть также заметка "button" которая содержит простой скрипт который добавляет кнопку для создания новой заметки (task) в заметке TODO.
 
 ```javascript
 api.addButtonToToolbar({
@@ -25,8 +25,8 @@ api.addButtonToToolbar({
     icon: 'check',
     shortcut: 'alt+n',
     action: async () => {
-        // creating notes is backend (server) responsibility so we need to pass
-        // the control there
+        // создание заметок это ответственность бэкэнд (server), поэтому мы должны передать
+        // управление туда
         const taskNoteId = await api.runOnServer(async () => {
             const todoRootNote = await api.getNoteWithLabel('taskTodoRoot');
             const {note} = await api.createNote(todoRootNote.noteId, 'new task', '');
@@ -34,7 +34,7 @@ api.addButtonToToolbar({
             return note.noteId;
         });
 
-        // we got an ID of newly created note and we want to immediatelly display it
+        // мы получили ID недавно созданной заметки, и мы хотим немедленно отобразить ее
         await api.activateNewNote(taskNoteId);
     }
 });
@@ -42,9 +42,9 @@ api.addButtonToToolbar({
 
 ### CSS
 
-In the demo screenshot above you may notice that TODO tasks are in red color and DONE tasks are green.
+На демонстрационном скриншоте выше вы можете заметить, что задачи TODO выделены красным цветом, а DONE задачи - зеленым.
 
-This is done by having this CSS [[code note|code notes]] which defines extra CSS classes:
+Это сделано, с помощью CSS [[code note|code notes]] который определяет дополнительные классы CSS:
 
 ```CSS
 span.fancytree-node.todo .fancytree-title {
@@ -56,6 +56,6 @@ span.fancytree-node.done .fancytree-title {
 }
 ```
 
-This [[code note|code notes]] has `appCss` [[label|attributes]] which is recognized by Trilium on startup and loaded as CSS into the application.
+Этот [[code note|code notes]] имеет `appCss` [[label|attributes]] который распознается Trilium при запуске и загружается в приложение как CSS.
 
-Second part of this functionality is based in event handler described above which assigns `cssClass` label to the task to either "done" or "todo" based on the task status.
+Вторая часть этой функциональности основана на описанном выше обработчике событий, который назначает `cssClass` label to задача либо "done" либо "todo" на основе состояния задачи.
