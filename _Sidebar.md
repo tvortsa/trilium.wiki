@@ -17,7 +17,7 @@
   * [[Keyboard shortcuts]]
   * [[Themes]]
   * [[Evernote|Evernote import]], [[Markdown]] support
-* Installation & setup
+* Установка и настройка
   * [[Server installation]]
     * [[Packaged server installation]]
     * [[Docker server installation]]
@@ -26,7 +26,7 @@
   * [[TLS configuration]]
   * [[Synchronization]]
   * [[Web clipper]]
-* Advanced usage
+* Расширенное использование
   * [[Attributes]]
     * [[Attribute inheritance]]
     * [[Promoted attributes]]
